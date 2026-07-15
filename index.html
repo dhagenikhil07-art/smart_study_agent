@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Study Generator Agent</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#eef7ff,#f4f9ff);
+    color:#222;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    z-index:1000;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,.85);
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+nav{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#1565C0;
+}
+
+.logo span{
+    color:#00C853;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#1565C0;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:120px 8%;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.left{
+    flex:1;
+    min-width:320px;
+}
+
+.left h1{
+    font-size:60px;
+    color:#0D47A1;
+    line-height:1.2;
+}
+
+.left h1 span{
+    color:#00C853;
+}
+
+.left p{
+    margin:25px 0;
+    color:#555;
+    font-size:18px;
+    line-height:1.8;
+}
+
+.buttons{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 35px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.primary{
+    background:#1565C0;
+    color:white;
+}
+
+.secondary{
+    border:2px solid #1565C0;
+    color:#1565C0;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+.right{
+    flex:1;
+    min-width:320px;
+    text-align:center;
+}
+
+.right img{
+    width:100%;
+    max-width:520px;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-18px);}
+}
+
+section{
+    padding:90px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    color:#0D47A1;
+    margin-bottom:60px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.icon{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#1565C0;
+}
+
+.card p{
+    color:#666;
+    line-height:1.7;
+}
+
+.about{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.about img{
+    width:450px;
+    max-width:100%;
+}
+
+.about-text{
+    flex:1;
+}
+
+.about-text h2{
+    color:#1565C0;
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    color:#555;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:25px;
+    margin-top:35px;
+}
+
+.stat{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.stat h2{
+    color:#1565C0;
+    margin-bottom:8px;
+}
+
+.cta{
+    background:linear-gradient(135deg,#1565C0,#00C853);
+    color:white;
+    text-align:center;
+    border-radius:25px;
+}
+
+.cta h2{
+    font-size:40px;
+}
+
+.cta p{
+    margin:20px auto 30px;
+    max-width:700px;
+    line-height:1.8;
+}
+
+footer{
+    padding:30px;
+    text-align:center;
+    color:#666;
+}
+
+@media(max-width:768px){
+
+.left h1{
+font-size:42px;
+}
+
+nav{
+flex-direction:column;
+}
+
+nav ul{
+margin-top:15px;
+}
+
+nav ul li{
+margin:10px;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">
+Smart<span>Study</span>
+</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#chat">AI Chat</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="left">
+
+<h1>
+Your Personal
+<span>AI Study Assistant</span>
+</h1>
+
+<p>
+Plan smarter, learn faster, and achieve better results with the Smart Study Generator Agent. Generate personalized study plans, summaries, quizzes, and revision schedules powered by IBM watsonx AI.
+</p>
+
+<div class="buttons">
+
+<a href="#features" class="btn primary">Explore</a>
+
+<a href="#chat" class="btn secondary">Try AI Agent</a>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png">
+
+</div>
+
+</section>
+
+<section id="features">
+
+<h2 class="title">Powerful Features</h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">📚</div>
+<h3>Study Planner</h3>
+<p>Create personalized study schedules according to subjects, exams and available study hours.</p>
+</div>
+
+<div class="card">
+<div class="icon">📝</div>
+<h3>Notes Generator</h3>
+<p>Generate concise notes and summaries from lengthy educational content.</p>
+</div>
+
+<div class="card">
+<div class="icon">🧠</div>
+<h3>AI Quiz</h3>
+<p>Create quizzes and mock tests to improve learning and exam preparation.</p>
+</div>
+
+<div class="card">
+<div class="icon">📈</div>
+<h3>Progress Tracker</h3>
+<p>Track learning progress and receive intelligent recommendations for improvement.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<div class="about">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png">
+
+<div class="about-text">
+
+<h2>Why Smart Study?</h2>
+
+<p>
+Smart Study Generator Agent uses IBM watsonx AI to deliver personalized study guidance, AI-powered notes, intelligent quizzes, and adaptive learning recommendations. It acts as a digital mentor that helps students study efficiently and improve academic performance.
+</p>
+
+<div class="stats">
+
+<div class="stat">
+<h2>24/7</h2>
+<p>AI Support</p>
+</div>
+
+<div class="stat">
+<h2>100%</h2>
+<p>Personalized</p>
+</div>
+
+<div class="stat">
+<h2>AI</h2>
+<p>Powered</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="chat">
+
+<div class="cta">
+
+<h2>Chat with Smart Study AI</h2>
+
+<p>
+Click the AI chat icon at the bottom-right corner to interact with your Smart Study Generator Agent.
+Ask study questions, generate notes, create quizzes, and receive personalized study plans instantly.
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Smart Study Generator Agent | IBM watsonx AI
+
+</footer>
+
+<!-- IBM Watsonx Orchestrate Chat -->
+<div id="root"></div>
+
+<script>
+  window.wxOConfiguration = {
+    orchestrationID: "98789e26d8514a70a0bd9535d71852ad_c700f8bc-87d7-49cb-a70e-5554486794c7",
+    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+    rootElementID: "root",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/98789e26d8514a70a0bd9535d71852ad:c700f8bc-87d7-49cb-a70e-5554486794c7::",
+    chatOptions: {
+        agentId: "bdd0c1f3-03de-472c-aa41-96953ba3fae5",
+    }
+  };
+
+  setTimeout(function () {
+    const script = document.createElement('script');
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener('load', function () {
+        wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);
+</script>
+
+</body>
+</html>
